@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RB Bodysystem KI-Büro</title>
+<meta name="claude:search" content="Animiertes Pixel-Büro im Hochformat mit vier Figuren, die arbeiten, sich zum Meeting treffen und in Sprechblasen reden. Szenen per Knopf starten, eigene Szenen im Editor schreiben und als Reel aufnehmen. Demo-Simulation.">
+<style>
+  @font-face { font-family: "Pixel"; src: url("schrift.woff2") format("woff2"); font-display: block; }
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; background: #14211f; overflow: hidden; }
+  main { height: 100dvh; display: grid; place-items: center; }
+  .buehne { position: relative; width: min(100vw, calc(100dvh * 9 / 16)); aspect-ratio: 9 / 16; container-type: inline-size; }
+  canvas { width: 100%; height: 100%; display: block; }
+  .menue { position: absolute; inset: auto 6% 4%; display: grid; grid-template-columns: 1fr 1fr; gap: 2.4cqw; }
+  .menue[hidden] { display: none; }
+  button { font: 400 5.8cqw/1.1 "Pixel", monospace; min-height: 44px; padding: 2.4cqw 1cqw; border: 0;
+    background: #f3c65b; color: #22302d; box-shadow: 0 1cqw 0 #a97c20; cursor: pointer; }
+  button:active { transform: translateY(.6cqw); box-shadow: 0 .4cqw 0 #a97c20; }
+  button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .breit { grid-column: 1 / -1; }
+  #editor { position: absolute; inset: 0; background: #14211f; color: #fff6e4; padding: 16px;
+    display: flex; flex-direction: column; gap: 12px; font: 16px/1.4 system-ui, sans-serif; }
+  #editor[hidden], #editor [hidden] { display: none; }
+  #editor h1 { font: 400 32px/1 "Pixel", monospace; margin: 0; }
+  #editor p { margin: 0; font-size: 14px; color: #cfe3dc; }
+  #zeilen { list-style: none; margin: 0; padding: 0; overflow-y: auto; flex: 1; display: grid; gap: 10px; align-content: start; }
+  #zeilen li { display: grid; grid-template-columns: minmax(0, 1fr) 44px 44px; gap: 6px; background: #22403a; padding: 8px; }
+  #zeilen input { grid-column: 1 / -1; }
+  #editor input, #editor select { font: inherit; width: 100%; min-height: 44px; padding: 0 10px; border: 0; background: #fffaf0; color: #22302d; }
+  #editor button { font: 400 20px/1.1 "Pixel", monospace; padding: 8px; box-shadow: none; }
+  #zeilen button { background: #3c6a60; color: #fff6e4; }
+  #zeilen button:disabled { opacity: .35; }
+  .leiste { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .leiste .neben { background: #3c6a60; color: #fff6e4; }
+</style>
+</head>
+<body>
+<main>
+  <div class="buehne">
+    <canvas id="bild" width="1080" height="1920" role="img" aria-label="Pixel-Büro mit Mia, Tom, Lea und Rene"></canvas>
+    <div class="menue" id="menue"></div>
+    <section id="editor" aria-label="Eigene Szene" hidden>
+      <h1>Eigene Szene</h1>
+      <ol id="zeilen"></ol>
+      <p id="status" role="status">Die Zeilen laufen von oben nach unten ab.</p>
+      <div class="leiste">
+        <button type="button" id="plus" class="neben">+ Zeile</button>
+        <button type="button" id="los">▶ Abspielen</button>
+        <button type="button" id="kopie" class="neben">Kopieren</button>
+        <button type="button" id="zu" class="neben">Schließen</button>
+      </div>
+    </section>
+  </div>
+</main>
+<script src="dialoge.js"></script>
+<script src="buero.js"></script>
+<script src="editor.js"></script>
+</body>
+</html>
